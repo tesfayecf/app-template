@@ -20,3 +20,6 @@ Pitfalls that already cost time. Each entry is dated and says where the fix live
 - **Docs drift from the code (2026-11-18).** The README named a `/api/healthz` endpoint that does not
   exist; the routes are `/api/health/live` and `/api/health/ready`. Check documented paths and
   commands against the code after any rename.
+- **Go's folder has no per-project setting (2026-12-24).** `go env -w` is per user, so running plain `go` creates `~/go`.
+  `cmd/go.sh`, `cmd/dev.sh` and the VS Code settings set `GOPATH` to `server/.go`. `gofmt` and `cmd/check-docs.mjs` do
+  not skip hidden folders by themselves: format `server/cmd server/internal`, and keep `.go` in the script's skip list.

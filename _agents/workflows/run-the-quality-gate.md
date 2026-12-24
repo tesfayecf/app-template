@@ -2,7 +2,7 @@
 
 The gate before every commit. The VS Code task `workspace:check` runs the same checks in sequence.
 
-1. Backend: `(cd server && go vet ./... && go test ./...)`, and `gofmt -l server`, which must print
+1. Backend: `./cmd/go.sh vet ./... && ./cmd/go.sh test ./...`, and `gofmt -l server/cmd server/internal`, which must print
    nothing.
 2. Frontend: `pnpm --dir app check` (lint, typecheck, build). Lint warnings (mostly indentation) do
    not fail the gate; do not add new ones in files you touch.

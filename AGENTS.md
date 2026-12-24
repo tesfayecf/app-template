@@ -37,12 +37,13 @@ files), because a mistake there loses data in every product built on it.
 cp server/.env.example server/.env && cp app/.env.example app/.env   # never print or commit .env
 pnpm --dir app install
 ./cmd/dev.sh                                  # API on :8080 + web app on http://localhost:3000
-(cd server && go test ./...)                  # backend tests: must stay green
+./cmd/go.sh test ./...                        # backend tests: must stay green
 pnpm --dir app check                          # frontend lint, types and build
 node cmd/check-docs.mjs                       # context docs: links resolve, PRDs stay in _agents/
 ```
 
-One Go test: `(cd server && go test ./internal/httpapi -run TestName)`. The full gate is in [`run-the-quality-gate.md`](_agents/workflows/run-the-quality-gate.md); all
+One Go test: `./cmd/go.sh test ./internal/httpapi -run TestName`. Always run Go through `cmd/go.sh`: it runs in `server/` and
+keeps Go's folder in `server/.go` instead of `~/go`. The full gate is in [`run-the-quality-gate.md`](_agents/workflows/run-the-quality-gate.md); all
 commands are in [`DEVELOP.md`](DEVELOP.md).
 
 ## Repository map
@@ -51,7 +52,7 @@ commands are in [`DEVELOP.md`](DEVELOP.md).
 | --- | --- |
 | `server/` | Go API: `cmd/api/` entry point, `internal/config`, `internal/httpapi`, `internal/sqlite` |
 | `app/` | React + Vite web app; `app/docs/` holds frontend conventions |
-| `cmd/` | Shell helpers (`dev.sh`, `sqlite.sh`, `garage.sh`) and `check-docs.mjs` |
+| `cmd/` | Shell helpers (`dev.sh`, `go.sh`, `sqlite.sh`, `garage.sh`) and `check-docs.mjs` |
 | `docker/` | Dockerfile, Compose file, Nginx config, entrypoint |
 | `config/` | Configuration for optional local services (Garage) |
 | `third-party/` | Place for local tool binaries (git-ignored), with a version note |

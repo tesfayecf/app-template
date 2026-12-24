@@ -36,8 +36,7 @@ trap cleanup EXIT INT TERM
 
 echo "Starting API server..."
 (
-    cd "${ROOT_DIR}/server"
-    "${GO_BIN}" run ./cmd/api
+    GO_BIN="${GO_BIN}" exec "${ROOT_DIR}/cmd/go.sh" run ./cmd/api
 ) &
 api_pid=$!
 

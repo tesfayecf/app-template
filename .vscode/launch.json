@@ -8,6 +8,9 @@
 			"mode": "auto",
 			"program": "${workspaceFolder}/server/cmd/api",
 			"cwd": "${workspaceFolder}/server",
+			"env": {
+				"GOPATH": "${workspaceFolder}/server/.go"
+			},
 			"envFile": "${workspaceFolder}/server/.env",
 			"console": "integratedTerminal"
 		},

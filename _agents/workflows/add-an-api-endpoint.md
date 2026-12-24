@@ -14,7 +14,7 @@ Conventions behind these steps: [`conventions.md`](../memory/conventions.md#go-s
 4. Add a test beside the code using `httptest` against `NewServer(...).Handler`, as
    `TestNewServerHealthEndpoints` in `server/internal/httpapi/server_test.go` does. Cover the success
    path and at least one rejected input.
-5. Run `(cd server && go vet ./... && go test ./...)`.
+5. Run `./cmd/go.sh vet ./... && ./cmd/go.sh test ./...`.
 6. If the frontend uses it, follow [add-a-frontend-feature.md](add-a-frontend-feature.md) for the
    service and query keys.
 7. Update [`ARCHITECTURE.md`](../../ARCHITECTURE.md) if the endpoint adds a component or a flow.

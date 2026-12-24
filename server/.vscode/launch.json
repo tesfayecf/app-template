@@ -9,6 +9,9 @@
             "program": "${workspaceFolder}/cmd/api",
             "args": [],
             "cwd": "${workspaceFolder}",
+            "env": {
+                "GOPATH": "${workspaceFolder}/.go"
+            },
             "envFile": "${workspaceFolder}/.env",
             "console": "integratedTerminal"
         }

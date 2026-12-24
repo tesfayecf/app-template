@@ -55,7 +55,10 @@
                 "./cmd/api"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/server"
+                "cwd": "${workspaceFolder}/server",
+                "env": {
+                    "GOPATH": "${workspaceFolder}/server/.go"
+                }
             },
             "isBackground": true,
             "problemMatcher": []
@@ -71,7 +74,10 @@
                 "./cmd/api"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/server"
+                "cwd": "${workspaceFolder}/server",
+                "env": {
+                    "GOPATH": "${workspaceFolder}/server/.go"
+                }
             },
             "problemMatcher": "$go"
         },
@@ -84,7 +90,10 @@
                 "./..."
             ],
             "options": {
-                "cwd": "${workspaceFolder}/server"
+                "cwd": "${workspaceFolder}/server",
+                "env": {
+                    "GOPATH": "${workspaceFolder}/server/.go"
+                }
             },
             "problemMatcher": "$go"
         },

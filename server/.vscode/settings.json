@@ -4,5 +4,23 @@
     "go.toolsManagement.autoUpdate": true,
     "[go]": {
         "editor.defaultFormatter": "golang.go"
+    },
+    "go.toolsEnvVars": {
+        "GOPATH": "${workspaceFolder}/.go"
+    },
+    "terminal.integrated.env.linux": {
+        "GOPATH": "${workspaceFolder}/.go"
+    },
+    "terminal.integrated.env.osx": {
+        "GOPATH": "${workspaceFolder}/.go"
+    },
+    "terminal.integrated.env.windows": {
+        "GOPATH": "${workspaceFolder}/.go"
+    },
+    "files.watcherExclude": {
+        "**/.go/**": true
+    },
+    "search.exclude": {
+        "**/.go": true
     }
 }

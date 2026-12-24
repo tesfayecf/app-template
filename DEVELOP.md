@@ -9,9 +9,9 @@ delivered.
 
 | Command | When |
 | --- | --- |
-| `(cd server && go test ./...)` | Every backend change; before every commit |
-| `(cd server && go test ./internal/httpapi -run TestName)` | Iterating on one test |
-| `gofmt -l server` and `(cd server && go vet ./...)` | Before committing Go code; both must print nothing |
+| `./cmd/go.sh test ./...` | Every backend change; before every commit |
+| `./cmd/go.sh test ./internal/httpapi -run TestName` | Iterating on one test |
+| `gofmt -l server/cmd server/internal` and `./cmd/go.sh vet ./...` | Before committing Go code; both must print nothing |
 | `pnpm --dir app typecheck` | Every frontend change |
 | `pnpm --dir app check` | Before every commit: lint, typecheck and build |
 | `node cmd/check-docs.mjs` | Any change to Markdown files, and before every commit |
@@ -20,6 +20,11 @@ delivered.
 The VS Code task `workspace:check` runs the frontend checks, the Go tests and the docs check in
 sequence. Go tests are offline and use only the standard library; SQLite tests write to a temporary
 directory.
+
+Run Go through `./cmd/go.sh`. It works in `server/` and keeps the folder Go would create at `~/go` (modules, toolchains
+and tools) in `server/.go`, which is git-ignored. Go makes those files read-only, so empty the folder with
+`./cmd/go.sh clean -modcache`, also before deleting the project. VS Code is set up the same way for the Go extension, the
+tasks, the debugger and its terminal. Go's build cache stays in the user's cache folder, shared by all projects.
 
 ## Common tasks
 

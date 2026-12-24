@@ -27,7 +27,7 @@ GO_BIN=/absolute/path/to/go ./cmd/dev.sh
 You can also run each side independently:
 
 ```bash
-cd server && go run ./cmd/api
+./cmd/go.sh run ./cmd/api
 pnpm --dir app dev
 ```
 
@@ -54,6 +54,7 @@ server/
 		httpapi/     # handlers, middleware, and HTTP tests
 cmd/
 	dev.sh         # run backend + frontend together
+	go.sh          # run Go with its folder in server/.go, not ~/go
 	sqlite.sh      # lightweight sqlite3 wrapper
 	garage.sh      # optional Garage passthrough helper
 ```

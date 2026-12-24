@@ -12,7 +12,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT_FILES = ["AGENTS.md", "CLAUDE.md", "DEVELOP.md", "ARCHITECTURE.md", "_agents/README.md"];
 const ROOT_DOCS = ["README.md", ...ROOT_FILES];
 const DOC_DIRS = ["_agents", "app/docs", "docker"];
-const SKIP_DIRS = new Set([".git", "node_modules", "dist", ".cache", ".tmp", ".build", "coverage"]);
+const SKIP_DIRS = new Set([".git", "node_modules", "dist", ".cache", ".tmp", ".build", ".go", "coverage"]);
 const TEXT_SUFFIXES = new Set([".md", ".go", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".json", ".yaml",
   ".yml", ".toml", ".sh", ".css", ".html", ".conf", ".txt", ".example", ".mod", ""]);
 // The only places that may name requirements documents.
