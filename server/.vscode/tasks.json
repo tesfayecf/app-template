@@ -5,13 +5,18 @@
             "label": "server:build",
             "type": "shell",
             "command": "go",
-            "problemMatcher": "$go",
             "args": [
                 "build",
                 "-o",
                 "${workspaceFolder}/.build/bin/api",
                 "./cmd/api"
-            ]
+            ],
+            "options": {
+                "env": {
+                    "GOPATH": "${workspaceFolder}/.go"
+                }
+            },
+            "problemMatcher": "$go"
         },
         {
             "label": "server:run",
@@ -21,6 +26,11 @@
                 "run",
                 "./cmd/api"
             ],
+            "options": {
+                "env": {
+                    "GOPATH": "${workspaceFolder}/.go"
+                }
+            },
             "isBackground": true,
             "problemMatcher": []
         },
@@ -32,6 +42,11 @@
                 "test",
                 "./..."
             ],
+            "options": {
+                "env": {
+                    "GOPATH": "${workspaceFolder}/.go"
+                }
+            },
             "problemMatcher": "$go"
         }
     ]
